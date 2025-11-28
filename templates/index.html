@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamento de Barbeiro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen flex items-center justify-center p-4">
+        <form id="agendamento-form" action="/agendar" method="POST" class="bg-white p-8 rounded-xl shadow-2xl space-y-6 w-full max-w-lg border-t-4 border-indigo-600">
+            <h1 class="text-3xl font-extrabold text-gray-900 text-center mb-6">Agendamento de Corte</h1>
+            
+            <!-- Campo Nome -->
+            <div class="space-y-2">
+                <label for="cliente_nome" class="block text-sm font-semibold text-gray-700">Seu Nome:</label>
+                <input type="text" id="cliente_nome" name="cliente_nome" required 
+                       class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                       placeholder="Ex: João Silva">
+            </div>
+
+            <!-- Campo Barbeiro -->
+            <div class="space-y-2">
+                <label for="barbeiro" class="block text-sm font-semibold text-gray-700">Barbeiro:</label>
+                <select id="barbeiro" name="barbeiro_id" required 
+                        class="mt-1 block w-full px-4 py-2 border border-gray-300 bg-white rounded-lg shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                    <option value="" disabled selected>Selecione um barbeiro</option>
+                    {% for barbeiro in barbeiros %}
+                        <option value="{{ barbeiro.id }}">{{ barbeiro.nome }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Campo Data (MANTIDO type="date" para o calendário) -->
+            <div class="space-y-2">
+                <label for="data" class="block text-sm font-semibold text-gray-700">Data:</label>
+                <input type="date" id="data" name="data" required 
+                       class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+            </div>
+
+            <!-- Campo Horário (Será preenchido via JavaScript) -->
+            <div class="space-y-2">
+                <label for="hora" class="block text-sm font-semibold text-gray-700">Horário Disponível:</label>
+                <select id="hora" name="hora" required 
+                        class="mt-1 block w-full px-4 py-2 border border-gray-300 bg-white rounded-lg shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                    <option value="" disabled selected>Selecione uma data e um barbeiro</option>
+                </select>
+            </div>
+            
+            <!-- Botão de Envio -->
+            <button type="submit" 
+                    class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-md text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-150 ease-in-out">
+                Agendar Agora
+            </button>
+        </form>
+    </div>
+
+    <!-- Script JavaScript para a lógica de agendamento -->
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
